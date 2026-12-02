@@ -1,3 +1,19 @@
+# [1.0.0](https://github.com/langmail/carddav-mcp/compare/v0.2.0...v1.0.0) (2026-12-02)
+
+
+### Features
+
+* rename the tools to snake_case ([#40](https://github.com/langmail/carddav-mcp/issues/40)) ([c8b6646](https://github.com/langmail/carddav-mcp/commit/c8b6646cd522e60fdac8c6f754f1f19ccbc6d013)), closes [#38](https://github.com/langmail/carddav-mcp/issues/38)
+
+
+### BREAKING CHANGES
+
+* the tools are renamed: list-address-books to
+list_address_books, list-contacts to list_contacts, get-contact to
+get_contact, create-contact to create_contact, update-contact to
+update_contact and delete-contact to delete_contact. Configs, prompts and
+saved tool approvals that name the old names must use the new ones.
+
 # [0.2.0](https://github.com/langmail/carddav-mcp/compare/v0.1.2...v0.2.0) (2026-11-23)
 
 

@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/langmail/carddav-mcp/compare/v1.0.0...v1.0.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* list contacts on servers that reject a bare prop-filter ([#3](https://github.com/langmail/carddav-mcp/issues/3)) ([a880859](https://github.com/langmail/carddav-mcp/commit/a8808599e03ebca72f0bb72066774cab096a938e))
+
 # [1.0.0](https://github.com/langmail/carddav-mcp/compare/v0.2.0...v1.0.0) (2026-12-02)
 
 

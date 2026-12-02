@@ -161,6 +161,28 @@ describe("registerListContacts", () => {
 		});
 	});
 
+	test("keeps a member whose server does not provide a content type", async () => {
+		// A missing property comes back in a 404 propstat, which tsdav merges into props as {}.
+		const mockClient = {
+			propfind: vi.fn().mockResolvedValue([
+				member("/dav/contacts/"),
+				{
+					href: "/dav/contacts/a.vcf",
+					ok: true,
+					props: { resourcetype: {}, getcontenttype: {} },
+				},
+			]),
+			fetchVCards: vi.fn().mockResolvedValue([]),
+		};
+
+		await run(mockClient);
+
+		expect(mockClient.fetchVCards).toHaveBeenCalledWith({
+			addressBook: { url: BOOK },
+			objectUrls: ["/dav/contacts/a.vcf"],
+		});
+	});
+
 	test("keeps a member whose href is not valid percent-encoding", async () => {
 		const mockClient = {
 			propfind: vi

@@ -11,11 +11,14 @@ const safeDecode = (path: string) => {
 const pathOf = (href: string, base: string) =>
 	safeDecode(new URL(href, base).pathname).replace(/\/+$/, "");
 
+// A server without getcontenttype reports it in a 404 propstat, which tsdav
+// merges into props as {}, so only a string counts as a reported type; a
+// missing or empty property keeps the member.
 const isCard = (props: Record<string, unknown> | undefined) => {
 	const contentType = props?.getcontenttype;
 	return (
 		!("collection" in ((props?.resourcetype ?? {}) as object)) &&
-		(contentType === undefined || /vcard/i.test(String(contentType)))
+		(typeof contentType !== "string" || /vcard/i.test(contentType))
 	);
 };
 
